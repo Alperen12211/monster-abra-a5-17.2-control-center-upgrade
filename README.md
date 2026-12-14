@@ -15,13 +15,97 @@ Monster (Clevo tabanlı) laptoplar için Clevo Control Center'ın yerine geçen 
 
 ## Ekran görüntüleri
 
-Klavye ışığı sayfasında parlaklığı, uyku zamanlayıcısını, rengi ve efektleri tek yerden ayarlayabilirsin.
+Görüntüler uygulamanın ana bölümlerini gösterir. Kartları açarak ilgili ekranı ve kısa açıklamasını görebilirsin.
 
-![Klavye ışığı, parlaklık, efektler ve renk seçenekleri](docs/screenshots/keyboard-overview.png)
+<details>
+<summary>Fan — sıcaklık, devir ve fan eğrisi</summary>
 
-Bas ve müzik efektleri hoparlörden gelen sesi izleyerek klavyede ritim ve tonlara göre ışık üretir. Mikrofon kullanılmaz. Hız ayarı efektlerin tepkisini değiştirir.
+İşlemci ve ekran kartı sıcaklıklarını ve fan hızlarını izle; sessiz, otomatik, özel eğri veya maksimum modunu seç.
 
-![Klavye efektleri: bas, müzik, spektrum ve diğer seçenekler](docs/screenshots/keyboard-effects.png)
+![Fan kontrol ekranı](docs/screenshots/fan.png)
+</details>
+
+<details>
+<summary>Güç modu — performans profilleri</summary>
+
+Güç tasarrufu, sessiz, eğlence ve performans profillerini; Windows güç planını ve işlemci turbo davranışını ayarla.
+
+![Güç modu ekranı](docs/screenshots/power.png)
+</details>
+
+<details>
+<summary>Klavye ışığı — renk ve efektler</summary>
+
+Parlaklığı, uyku zamanlayıcısını, renkleri ve efekt hızını seç. Bas ve müzik efektleri hoparlör çıkışını izleyip ritme ve tona göre ışık üretir; mikrofon kullanmaz.
+
+![Klavye ışığı ekranı](docs/screenshots/keyboard-overview.png)
+
+![Bas, müzik ve diğer efektlerin yakın görünümü](docs/screenshots/keyboard-effects.png)
+</details>
+
+<details>
+<summary>Otomasyon — program, pil ve gece kuralları</summary>
+
+Program profilleriyle uygulama açılıp kapanınca ayarları değiştir; pil, gece ve klavye bildirim ışığı kurallarını yönet.
+
+![Otomasyon ekranı](docs/screenshots/automation.png)
+</details>
+
+<details>
+<summary>İzleyici — canlı sistem kullanımı</summary>
+
+İşlemci, bellek, ekran kartı, disk ve ağ kullanımını grafiklerle izle.
+
+![Sistem izleyicisi ekranı](docs/screenshots/monitor.png)
+</details>
+
+<details>
+<summary>Araçlar — oyun modu ve başlangıç uygulamaları</summary>
+
+Oyun modunu aç, bellek temizleyiciyi çalıştır ve Windows başlangıç uygulamalarını yönet.
+
+![Araçlar ekranı](docs/screenshots/tools.png)
+</details>
+
+<details>
+<summary>Makrolar — kişisel kısayollar</summary>
+
+Kısayol tuşlarına güç veya fan modu, oyun modu ve klavye ışığı gibi eylemler ata.
+
+![Makrolar ekranı](docs/screenshots/macros.png)
+</details>
+
+<details>
+<summary>Stres testi — sıcaklık karşılaştırması</summary>
+
+Kısa testler çalıştırıp sıcaklık ve performans sonuçlarını karşılaştır.
+
+![Stres testi ekranı](docs/screenshots/stress-test.png)
+</details>
+
+<details>
+<summary>Sistem — sıcaklık geçmişi ve aygıt araçları</summary>
+
+Son 24 saatin sıcaklık geçmişini, pil durumunu, fan temizleme aracını, ses seviyesini ve aygıt seçeneklerini görüntüle.
+
+![Sistem ekranı](docs/screenshots/system.png)
+</details>
+
+<details>
+<summary>Ekranlar — monitör ayarları</summary>
+
+Bağlı ekranların yenileme hızını ve parlaklığını, ayrıca ekran renk ayarlarını değiştir.
+
+![Ekranlar sayfası](docs/screenshots/displays.png)
+</details>
+
+<details>
+<summary>Ayarlar — başlangıç, koruma ve cihaz bilgisi</summary>
+
+Windows ile başlatma, ısı koruması, tepsi sıcaklığı ve kısayol seçeneklerini ayarla. Görüntüdeki seri numarası gizlenmiştir.
+
+![Ayarlar ekranı](docs/screenshots/settings.png)
+</details>
 
 ## Gereksinimler
 
