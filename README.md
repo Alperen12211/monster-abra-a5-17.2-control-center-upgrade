@@ -8,10 +8,20 @@ Monster (Clevo tabanlı) laptoplar için Clevo Control Center'ın yerine geçen 
 
 - **Fan:** canlı sıcaklık ve RPM; Sessiz / Otomatik / Özel eğri / Maksimum modları; sürükle-bırak fan eğrisi; hız takviyesi; ısı koruması (95°C'de geçici Maksimum)
 - **Güç modu:** Sessiz, Güç tasarrufu, Eğlence, Performans
-- **Klavye ışığı:** renk, parlaklık, uyku zamanlayıcı ve 12 efekt (Nefes, Gökkuşağı, Sıcaklık, Müzik, Tuş vuruşu, Yazma hızı…)
+- **Klavye ışığı:** renk, parlaklık, uyku zamanlayıcısı ve 20 efekt; müzik, bas ve spektrum efektleri hoparlör çıkışına tepki verir.
 - **Otomasyon:** oyun/program profilleri, pilde tasarruf, gece modu, klavye bildirim ışıkları
 - **Sistem:** son 24 saatin sıcaklık grafiği, pil sağlığı, fan temizleme, ekran yenileme hızı, Windows tuşu kilidi, dokunmatik yüzey
 - Sistem tepsisi (CPU sıcaklığı simgede), Ctrl+Shift+F kısayolu, Windows ile başlatma
+
+## Ekran görüntüleri
+
+Klavye ışığı sayfasında parlaklığı, uyku zamanlayıcısını, rengi ve efektleri tek yerden ayarlayabilirsin.
+
+![Klavye ışığı, parlaklık, efektler ve renk seçenekleri](docs/screenshots/keyboard-overview.png)
+
+Bas ve müzik efektleri hoparlörden gelen sesi izleyerek klavyede ritim ve tonlara göre ışık üretir. Mikrofon kullanılmaz. Hız ayarı efektlerin tepkisini değiştirir.
+
+![Klavye efektleri: bas, müzik, spektrum ve diğer seçenekler](docs/screenshots/keyboard-effects.png)
 
 ## Gereksinimler
 
