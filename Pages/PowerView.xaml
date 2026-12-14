@@ -1,0 +1,159 @@
+<UserControl x:Class="MonsterFan.Pages.PowerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <!-- Büyük güç profili kartı -->
+        <Style x:Key="PowerTile" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="b" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                CornerRadius="14" Padding="22,20">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid>
+                                    <Border x:Name="iconBg" Width="46" Height="46" CornerRadius="12" Background="{StaticResource PanelHi}" HorizontalAlignment="Left">
+                                        <Path x:Name="ic" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Fill="{StaticResource Muted}"
+                                              Width="22" Height="22" Stretch="Uniform"/>
+                                    </Border>
+                                    <Border x:Name="badge" HorizontalAlignment="Right" VerticalAlignment="Top" CornerRadius="6" Padding="9,3"
+                                            Background="{StaticResource Accent}" Visibility="Collapsed">
+                                        <TextBlock Text="AKTİF" FontFamily="Bahnschrift" FontSize="10.5" FontWeight="Bold" Foreground="#061006"/>
+                                    </Border>
+                                </Grid>
+                                <ContentPresenter Grid.Row="1" Margin="0,16,0,0"/>
+                                <Border x:Name="bar" Grid.Row="2" Height="3" CornerRadius="2" Margin="0,16,0,0" Background="{StaticResource Line}"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="#38403A"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="b" Property="Background" Value="#0E170E"/>
+                                <Setter TargetName="iconBg" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                <Setter TargetName="ic" Property="Fill" Value="{StaticResource Accent}"/>
+                                <Setter TargetName="badge" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="bar" Property="Background" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TileTitle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Bahnschrift"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="TileBody" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="19"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <UniformGrid Columns="2" Rows="2" Margin="-6">
+            <RadioButton x:Name="Quiet" GroupName="power" Style="{StaticResource PowerTile}" Checked="Mode_Checked"
+                         Tag="M12,3A9,9 0 0,0 3,12A9,9 0 0,0 12,21A9,9 0 0,0 21,12C21,11.54 20.96,11.08 20.9,10.64C19.92,12.01 18.32,12.9 16.5,12.9A5.4,5.4 0 0,1 11.1,7.5C11.1,5.69 12,4.08 13.36,3.1C12.92,3.04 12.46,3 12,3Z"
+                         ToolTip="İşlemci ve ekran kartı daha düşük güçte çalışır, böylece daha az ısınır ve fanlar sessiz kalır. Okuma, film, ofis işi ve gece kullanımı için. Oyunda kare hızı düşer.">
+                <StackPanel>
+                    <TextBlock Text="Sessiz" Style="{StaticResource TileTitle}"/>
+                    <TextBlock Style="{StaticResource TileBody}" Text="En az gürültü. Güç sınırları düşük, fanlar yavaş."/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="Saving" GroupName="power" Style="{StaticResource PowerTile}" Checked="Mode_Checked"
+                         Tag="M16,20H8V6H16M16.67,4H15V2H9V4H7.33A1.33,1.33 0 0,0 6,5.33V20.67C6,21.4 6.6,22 7.33,22H16.67A1.33,1.33 0 0,0 18,20.67V5.33C18,4.6 17.4,4 16.67,4M15,16H9V19H15V16M15,12H9V15H15V12Z"
+                         ToolTip="Pil ömrü öncelikli. Performans kısılır, enerji tüketimi ve ısı azalır. Prizden uzaktayken internet ve ofis işi için en uzun kullanım süresini verir.">
+                <StackPanel>
+                    <TextBlock Text="Güç tasarrufu" Style="{StaticResource TileTitle}"/>
+                    <TextBlock Style="{StaticResource TileBody}" Text="Pilde en uzun süre. Performans kısıtlı."/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="Entertainment" GroupName="power" Style="{StaticResource PowerTile}" Checked="Mode_Checked"
+                         Tag="M7.97,16L5,19C4.67,19.3 4.23,19.5 3.75,19.5A1.75,1.75 0 0,1 2,17.75V17.5L3,10.12C3.21,7.81 5.14,6 7.5,6H16.5C18.86,6 20.79,7.81 21,10.12L22,17.5V17.75A1.75,1.75 0 0,1 20.25,19.5C19.77,19.5 19.33,19.3 19,19L16.03,16H7.97M7,8V10H5V11H7V13H8V11H10V10H8V8H7M16.5,8A0.75,0.75 0 0,0 15.75,8.75A0.75,0.75 0 0,0 16.5,9.5A0.75,0.75 0 0,0 17.25,8.75A0.75,0.75 0 0,0 16.5,8M14.75,9.75A0.75,0.75 0 0,0 14,10.5A0.75,0.75 0 0,0 14.75,11.25A0.75,0.75 0 0,0 15.5,10.5A0.75,0.75 0 0,0 14.75,9.75M18.25,9.75A0.75,0.75 0 0,0 17.5,10.5A0.75,0.75 0 0,0 18.25,11.25A0.75,0.75 0 0,0 19,10.5A0.75,0.75 0 0,0 18.25,9.75M16.5,11.5A0.75,0.75 0 0,0 15.75,12.25A0.75,0.75 0 0,0 16.5,13A0.75,0.75 0 0,0 17.25,12.25A0.75,0.75 0 0,0 16.5,11.5Z"
+                         ToolTip="Dengeli profil. Günlük kullanım, video izleme, hafif oyun ve kurgu için performans ile sessizlik arasında orta yol. Clevo'nun varsayılan modu.">
+                <StackPanel>
+                    <TextBlock Text="Eğlence" Style="{StaticResource TileTitle}"/>
+                    <TextBlock Style="{StaticResource TileBody}" Text="Dengeli. Günlük kullanım ve hafif oyun."/>
+                </StackPanel>
+            </RadioButton>
+            <RadioButton x:Name="Performance" GroupName="power" Style="{StaticResource PowerTile}" Checked="Mode_Checked"
+                         Tag="M11,15H6L13,1V9H18L11,23V15Z"
+                         ToolTip="Tam güç. İşlemci ve ekran kartı en yüksek güç sınırlarında çalışır. Oyun, render ve ağır kurgu işleri için en hızlı mod. Isı ve fan sesi artar. En iyi sonuç için şarj aleti takılı olmalı.">
+                <StackPanel>
+                    <TextBlock Text="Performans" Style="{StaticResource TileTitle}"/>
+                    <TextBlock Style="{StaticResource TileBody}" Text="Tam güç. Oyun ve render için."/>
+                </StackPanel>
+            </RadioButton>
+        </UniformGrid>
+        <!-- Windows güç planı ve işlemci Turbo -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,8,0,0" Padding="18,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,24,0"
+                            ToolTip="Windows'un kendi güç planları (Dengeli, Güç tasarrufu, Yüksek performans ya da senin planların). Clevo güç modundan ayrıdır; ikisi birlikte çalışır. Seçince hemen geçerli olur.">
+                    <TextBlock Text="WINDOWS GÜÇ PLANI" Style="{StaticResource Eyebrow}" Margin="0,0,0,8"/>
+                    <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" HorizontalAlignment="Left">
+                        <WrapPanel x:Name="PlanList"/>
+                    </Border>
+                    <TextBlock x:Name="PlanHint" Margin="0,6,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel x:Name="TurboPanel" Grid.Column="1"
+                            ToolTip="İşlemcinin Turbo Boost (geçici hız artışı) politikası, aktif Windows güç planı için. Kapalı: işlemci taban hızında kalır, daha serin ve sessiz çalışır ama performans düşer. Etkin: gerektiğinde turbo kullanır. Agresif: turboya hemen ve daha çok başvurur, en hızlı ama en sıcak.">
+                    <TextBlock Text="İŞLEMCİ TURBO" Style="{StaticResource Eyebrow}" Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="Prizde" VerticalAlignment="Center" Margin="0,0,12,6" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+                        <Border Grid.Column="1" Background="{StaticResource Bg}" CornerRadius="9" Padding="3" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="TurboAc0" GroupName="ta" Style="{StaticResource Segment}" Content="Kapalı" Tag="0" Checked="Turbo_Checked"
+                                             ToolTip="Prizdeyken turbo kapalı: işlemci daha serin ve sessiz, performans daha düşük."/>
+                                <RadioButton x:Name="TurboAc1" GroupName="ta" Style="{StaticResource Segment}" Content="Etkin" Tag="1" Checked="Turbo_Checked"
+                                             ToolTip="Prizdeyken turbo gerektiğinde devreye girer (Windows'un varsayılanı)."/>
+                                <RadioButton x:Name="TurboAc2" GroupName="ta" Style="{StaticResource Segment}" Content="Agresif" Tag="2" Checked="Turbo_Checked"
+                                             ToolTip="Prizdeyken turbo hemen ve daha sık kullanılır: en yüksek hız, en yüksek ısı."/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Grid.Row="1" Text="Pilde" VerticalAlignment="Center" Margin="0,0,12,0" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource Bg}" CornerRadius="9" Padding="3">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="TurboDc0" GroupName="td" Style="{StaticResource Segment}" Content="Kapalı" Tag="0" Checked="Turbo_Checked"
+                                             ToolTip="Pildeyken turbo kapalı: pil daha uzun gider, işlemci serin kalır, performans düşer."/>
+                                <RadioButton x:Name="TurboDc1" GroupName="td" Style="{StaticResource Segment}" Content="Etkin" Tag="1" Checked="Turbo_Checked"
+                                             ToolTip="Pildeyken turbo gerektiğinde devreye girer."/>
+                                <RadioButton x:Name="TurboDc2" GroupName="td" Style="{StaticResource Segment}" Content="Agresif" Tag="2" Checked="Turbo_Checked"
+                                             ToolTip="Pildeyken turbo hemen ve daha sık kullanılır: hızlı ama pil çabuk biter."/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <TextBlock x:Name="TurboHint" Margin="0,6,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" MaxWidth="300"
+                               Text="Kapalı = daha serin ve sessiz, daha düşük performans."/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock Grid.Row="2" Margin="0,14,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                   Text="Klavyedeki Fn kısayoluyla mod değiştirirsen burası da kendiliğinden güncellenir. Fan modu bundan ayrıdır; onu Fan sayfasından seçersin."/>
+    </Grid>
+</UserControl>

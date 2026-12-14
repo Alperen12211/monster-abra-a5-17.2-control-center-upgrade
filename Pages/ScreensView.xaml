@@ -1,0 +1,60 @@
+<UserControl x:Class="MonsterFan.Pages.ScreensView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,0,-8,0" Padding="0,0,8,0">
+        <StackPanel>
+            <!-- Bağlı monitörler: her biri için bir kart (kodla kurulur) -->
+            <StackPanel x:Name="MonitorList"/>
+            <TextBlock x:Name="ScanText" Text="Ekranlar taranıyor…" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="2,0,0,0"/>
+
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="18,12">
+                <CheckBox x:Name="OptAutoHz" Style="{StaticResource Switch}" Content="Pilde 60 Hz, prizde en yüksek" Click="AutoHz_Click"
+                          ToolTip="Şarj aleti çıkınca dahili ekran 60 Hz'e iner (pil uzar), takılınca en yüksek hıza çıkar. Harici monitörlere dokunmaz."/>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="18,12">
+                <CheckBox x:Name="OptExtHz" Style="{StaticResource Switch}" Content="Harici monitörlerde Hz ayarı (beta)" Click="ExtHz_Click"
+                          ToolTip="Varsayılan kapalı. Harici monitörlerin yenileme hızını değiştirmeyi açar. Bazı monitörler Windows'un listelediği hızları gösteremez ve ekran kararabilir; bu durumda 15 saniye içinde onay vermezsen eski hıza dönülür. Laptop ekranının Hz ayarı bu anahtardan bağımsız, her zaman açıktır."/>
+            </Border>
+
+        <!-- Ekran: renk sıcaklığı, parlaklık, gama -->
+        <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="18,12">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <TextBlock Text="EKRAN RENGİ" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"
+                               ToolTip="Yalnızca ana ekranın renk sıcaklığını, parlaklığını ve gamasını yazılımla değiştirir (gece ışığı gibi). Sınırlar ekran okunur kalacak şekilde dar tutulur. Program kapanınca ve Normal'e dönünce ekran tam eski hâline gelir."/>
+                    <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" HorizontalAlignment="Right">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="GmNormal" GroupName="gm" Style="{StaticResource Segment}" Content="Normal" Tag="0" IsChecked="True" Checked="Preset_Checked"
+                                         ToolTip="Ekran ayarını tamamen sıfırlar: 6500 K, parlaklık %100, gama 1,0."/>
+                            <RadioButton x:Name="GmNight" GroupName="gm" Style="{StaticResource Segment}" Content="Gece" Tag="1" Checked="Preset_Checked"
+                                         ToolTip="Sıcak, sarımsı ton (3800 K) ve biraz kısık parlaklık. Gece gözü yormaz."/>
+                            <RadioButton x:Name="GmFilm" GroupName="gm" Style="{StaticResource Segment}" Content="Film" Tag="2" Checked="Preset_Checked"
+                                         ToolTip="Hafif sıcak ton (5000 K), biraz kısık parlaklık ve orta tonlarda hafif açıklık. Film izlemek için."/>
+                            <RadioButton x:Name="GmGame" GroupName="gm" Style="{StaticResource Segment}" Content="Oyun" Tag="3" Checked="Preset_Checked"
+                                         ToolTip="Renk sıcaklığı normal, gama 1,15: karanlık sahnelerde detaylar daha rahat seçilir."/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,14,0" ToolTip="Renk sıcaklığı. Sola çekince ekran daha sıcak (sarı/turuncu), sağda 6500 K normal beyaz. En düşük 3400 K.">
+                        <Grid><TextBlock Text="SICAKLIK" Style="{StaticResource Eyebrow}"/><TextBlock x:Name="GmTempText" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="12.5"/></Grid>
+                        <Slider x:Name="GmTemp" Style="{StaticResource Thin}" Minimum="3400" Maximum="6500" SmallChange="100" LargeChange="500" Value="6500" Margin="0,4,0,0" ValueChanged="Gamma_Changed"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,14,0" ToolTip="Ekran parlaklığı (yazılımla kısma). %40'ın altına inilemez. Ekranın kendi parlaklık tuşlarından bağımsızdır.">
+                        <Grid><TextBlock Text="PARLAKLIK" Style="{StaticResource Eyebrow}"/><TextBlock x:Name="GmBrightText" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="12.5"/></Grid>
+                        <Slider x:Name="GmBright" Style="{StaticResource Thin}" Minimum="40" Maximum="100" SmallChange="1" LargeChange="5" Value="100" Margin="0,4,0,0" ValueChanged="Gamma_Changed"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" ToolTip="Gama: orta tonların açıklığı. 1,0 normal; yükseldikçe koyu alanlar açılır, düştükçe koyulaşır. 0,7 ile 1,5 arasında.">
+                        <Grid><TextBlock Text="GAMA" Style="{StaticResource Eyebrow}"/><TextBlock x:Name="GmGammaText" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="12.5"/></Grid>
+                        <Slider x:Name="GmGamma" Style="{StaticResource Thin}" Minimum="70" Maximum="150" SmallChange="1" LargeChange="10" Value="100" Margin="0,4,0,0" ValueChanged="Gamma_Changed"/>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

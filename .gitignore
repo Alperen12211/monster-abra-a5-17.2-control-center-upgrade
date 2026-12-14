@@ -1,0 +1,9 @@
+.vs/
+bin/
+obj/
+cikti/
+yayin/
+github-release/
+*.user
+*.suo
+*.log

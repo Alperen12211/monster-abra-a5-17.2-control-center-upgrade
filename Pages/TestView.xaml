@@ -1,0 +1,67 @@
+<UserControl x:Class="MonsterFan.Pages.TestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:MonsterFan.Controls">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="StartButton" Style="{StaticResource PrimaryButton}" Content="Testi başlat" Click="Start_Click" Padding="20,9"
+                                ToolTip="İşlemcinin tüm çekirdeklerini seçtiğin süre boyunca tam yükte çalıştırır; sıcaklığı, fan hızını ve performansı kaydeder. Test sırasında bilgisayar yavaşlayabilir ve fanlar hızlanır."/>
+                        <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" Margin="12,0,0,0"
+                                ToolTip="Testin süresi. Sıcaklığın oturması için en az 2 dakika önerilir; 5 dakika uzun oyun yükünü daha iyi taklit eder.">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="D60" GroupName="dur" Style="{StaticResource Segment}" Content="1 dk" Tag="60"/>
+                                <RadioButton x:Name="D120" GroupName="dur" Style="{StaticResource Segment}" Content="2 dk" Tag="120" IsChecked="True"/>
+                                <RadioButton x:Name="D300" GroupName="dur" Style="{StaticResource Segment}" Content="5 dk" Tag="300"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <StackPanel Margin="0,0,22,0" ToolTip="Testin geri kalan süresi.">
+                            <TextBlock Text="KALAN" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock x:Name="LeftText" Text="--" FontFamily="Bahnschrift" FontSize="20" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="0,0,22,0" ToolTip="İşlemcinin şu anki sıcaklığı.">
+                            <TextBlock Text="CPU" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock x:Name="TempText" Text="--" FontFamily="Bahnschrift" FontSize="20" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel ToolTip="Performans puanı: işlemcinin saniyede yaptığı işlem sayısı (milyon). Yüksek = hızlı. Isınınca işlemci yavaşlarsa bu puan düşer.">
+                            <TextBlock Text="PUAN" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock x:Name="ScoreText" Text="--" FontFamily="Bahnschrift" FontSize="20" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+                <Grid DockPanel.Dock="Top" Height="4" Margin="0,0,0,12">
+                    <Border CornerRadius="2" Background="#1E2327"/>
+                    <Border CornerRadius="2" Background="{StaticResource Accent}" RenderTransformOrigin="0,0.5">
+                        <Border.RenderTransform><ScaleTransform x:Name="Progress" ScaleX="0"/></Border.RenderTransform>
+                    </Border>
+                </Grid>
+                <TextBlock DockPanel.Dock="Bottom" Margin="0,10,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                           Text="Karşılaştırma için: bir ayarla test et, sonra fan modunu, güç modunu ya da eğriyi değiştirip tekrar test et. Aynı süreyi seç. İşlemci 5 saniye 99°C'de kalırsa test kendiliğinden durur."/>
+                <c:RunChart x:Name="Chart"
+                            ToolTip="Her testin işlemci sıcaklığı zamana göre çizilir; renkler sağdaki listedeki sonuçlarla eşleşir. Daha aşağıda kalan çizgi daha serin ayar demektir."/>
+            </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Style="{StaticResource Card}">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBlock Text="SONUÇLAR" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                    <Button Style="{StaticResource GhostButton}" Content="Temizle" HorizontalAlignment="Right" Padding="12,5" Click="Clear_Click"
+                            ToolTip="Kayıtlı tüm test sonuçlarını siler."/>
+                </Grid>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="ResultList"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

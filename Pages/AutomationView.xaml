@@ -1,0 +1,97 @@
+<UserControl x:Class="MonsterFan.Pages.AutomationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource GhostButton}">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+        </Style>
+        <Style x:Key="IconButton" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="b" CornerRadius="8" Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="#2A1414"/>
+                                <Setter Property="Foreground" Value="#FF6B6B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="340"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Profiller -->
+        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+            <DockPanel>
+                <Grid DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <TextBlock Text="UYGULAMA PROFİLLERİ" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                    <Button x:Name="AddButton" Style="{StaticResource PrimaryButton}" Content="+ Program ekle" HorizontalAlignment="Right" Padding="14,6" Click="Add_Click"
+                            ToolTip="Listeye bir program ekle. Açık olan programlardan seçebilir ya da bilgisayarındaki bir .exe dosyasını gösterebilirsin."/>
+                </Grid>
+                <TextBlock DockPanel.Dock="Top" FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,0,0,12" LineHeight="18"
+                           Text="Listedeki program açılınca seçtiğin güç modu, fan modu ve klavye efekti otomatik uygulanır; program kapanınca her şey eski hâline döner. Etiketlere tıklayarak değiştir."/>
+                <TextBlock x:Name="ActiveRule" DockPanel.Dock="Bottom" Margin="0,10,0,0" FontSize="12" Foreground="{StaticResource Accent}"
+                           ToolTip="Şu anda hangi otomatik kuralın devrede olduğu. Boşsa senin elle seçtiğin ayarlar geçerli."/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="ProfileList"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+
+        <!-- Kurallar -->
+        <StackPanel Grid.Column="1">
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="OTOMATİK KURALLAR" Style="{StaticResource Eyebrow}" Margin="0,0,0,14"/>
+                    <CheckBox x:Name="OptBattery" Style="{StaticResource Switch}" Content="Pilde tasarruf" Click="Option_Click" Margin="0,0,0,6"
+                              ToolTip="Şarj aleti çıkınca: Güç tasarrufu modu, Sessiz fan ve sabit klavye ışığı. Şarj aletini takınca kendi ayarlarına döner."/>
+                    <TextBlock Text="Fiş çıkınca güç tasarrufu + sessiz fan" FontSize="11.5" Foreground="{StaticResource Muted}" Margin="46,0,0,16"/>
+
+                    <CheckBox x:Name="OptNight" Style="{StaticResource Switch}" Content="Gece modu" Click="Option_Click" Margin="0,0,0,6"
+                              ToolTip="Belirlediğin saatler arasında fanlar Sessiz moda geçer ve klavye ışığı kapanır. Saat dışında ayarların geri gelir."/>
+                    <StackPanel Orientation="Horizontal" Margin="46,0,0,16"
+                                ToolTip="Gece modunun başlangıç ve bitiş saati. Okların üstüne tıklayarak saati değiştir.">
+                        <Button Style="{StaticResource Chip}" Content="‹" Click="NightStartDown"/>
+                        <TextBlock x:Name="NightStartText" FontFamily="Bahnschrift" FontSize="14" VerticalAlignment="Center" Width="46" TextAlignment="Center"/>
+                        <Button Style="{StaticResource Chip}" Content="›" Click="NightStartUp"/>
+                        <TextBlock Text="–" Margin="4,0,10,0" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+                        <Button Style="{StaticResource Chip}" Content="‹" Click="NightEndDown"/>
+                        <TextBlock x:Name="NightEndText" FontFamily="Bahnschrift" FontSize="14" VerticalAlignment="Center" Width="46" TextAlignment="Center"/>
+                        <Button Style="{StaticResource Chip}" Content="›" Click="NightEndUp"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock Text="BİLDİRİM IŞIĞI" Style="{StaticResource Eyebrow}" Margin="0,0,0,14"/>
+                    <CheckBox x:Name="OptHot" Style="{StaticResource Switch}" Content="Aşırı ısınmada kırmızı yanıp sön" Click="Option_Click" Margin="0,0,0,14"
+                              ToolTip="İşlemci 5 saniye boyunca 90°C'nin üstünde kalırsa klavye birkaç saniye kırmızı yanıp söner. En fazla 2 dakikada bir uyarır."/>
+                    <CheckBox x:Name="OptLowBat" Style="{StaticResource Switch}" Content="Pil %20'ye düşünce turuncu yanıp sön" Click="Option_Click" Margin="0,0,0,10"
+                              ToolTip="Pildeyken şarj %20'ye düşünce klavye birkaç saniye turuncu yanıp söner. Her şarjda bir kez uyarır."/>
+                    <CheckBox x:Name="OptMic" Style="{StaticResource Switch}" Content="Mikrofon kapalıyken kırmızı nabız" Click="Option_Click" Margin="0,0,0,14"
+                              ToolTip="Windows'un varsayılan mikrofonu sessize alınmışsa klavye yavaşça kırmızı nabız gibi parlar; toplantıda mikrofonun kapalı olduğunu unutmazsın. Mikrofondan ses kaydedilmez, yalnızca kapalı olup olmadığına bakılır."/>
+                    <CheckBox x:Name="OptCharge" Style="{StaticResource Switch}" Content="Şarja takınca yeşil dolum" Click="Option_Click" Margin="0,0,0,10"
+                              ToolTip="Şarj aletini takınca klavye kısa bir süre yeşil renkle dolup söner, sonra eski efektine döner."/>
+                    <Button Style="{StaticResource GhostButton}" Content="Dene" HorizontalAlignment="Left" Padding="14,6" Margin="0,6,0,0" Click="TestNotify_Click"
+                            ToolTip="Bildirim ışığının klavyede nasıl göründüğünü görmek için kırmızı yanıp sönmeyi bir kez çalıştırır."/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>

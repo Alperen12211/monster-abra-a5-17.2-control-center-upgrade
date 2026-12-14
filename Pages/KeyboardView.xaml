@@ -1,0 +1,255 @@
+<UserControl x:Class="MonsterFan.Pages.KeyboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:MonsterFan.Controls">
+    <UserControl.Resources>
+        <Style x:Key="EffectTile" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Text}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="b" Background="{StaticResource PanelHi}" BorderBrush="{StaticResource Line}" BorderThickness="1"
+                                CornerRadius="10" Padding="12,9">
+                            <StackPanel>
+                                <TextBlock Text="{TemplateBinding Content}" FontFamily="Bahnschrift" FontSize="14" FontWeight="SemiBold"/>
+                                <TextBlock Text="{TemplateBinding Tag}" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="b" Property="BorderBrush" Value="#38403A"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="b" Property="Background" Value="{StaticResource AccentSoft}"/>
+                                <Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="b" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Swatch" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="ring" Stroke="Transparent" StrokeThickness="2"/>
+                            <Ellipse Margin="4" Fill="{TemplateBinding Background}"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ring" Property="Stroke" Value="#9AA3AC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="HueSlider" TargetType="Slider">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="IsMoveToPointEnabled" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="24">
+                            <Border Height="10" CornerRadius="5">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#FF0000" Offset="0"/>
+                                        <GradientStop Color="#FFFF00" Offset="0.1667"/>
+                                        <GradientStop Color="#00FF00" Offset="0.3333"/>
+                                        <GradientStop Color="#00FFFF" Offset="0.5"/>
+                                        <GradientStop Color="#0000FF" Offset="0.6667"/>
+                                        <GradientStop Color="#FF00FF" Offset="0.8333"/>
+                                        <GradientStop Color="#FF0000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Focusable="False" Opacity="0"/>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Focusable="False" Opacity="0"/>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Width="20" Height="20" Fill="Transparent" Stroke="White" StrokeThickness="3"/>
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="214"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Önizleme -->
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid>
+                    <CheckBox x:Name="PowerSwitch" Style="{StaticResource Switch}" Content="Klavye ışığı" FontFamily="Bahnschrift" FontSize="15" Click="Power_Click"
+                              ToolTip="Klavye arka ışığını açar ya da kapatır. Klavyedeki Fn ışık tuşlarıyla da değiştirebilirsin."/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"
+                                ToolTip="Klavye ışığının parlaklığı: 1 en loş, 4 en parlak. Karanlıkta göz yormaması için 1-2 yeterli.">
+                        <TextBlock Text="PARLAKLIK" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="L1" GroupName="lvl" Style="{StaticResource Segment}" Content="1" Checked="Level_Checked"/>
+                                <RadioButton x:Name="L2" GroupName="lvl" Style="{StaticResource Segment}" Content="2" Checked="Level_Checked"/>
+                                <RadioButton x:Name="L3" GroupName="lvl" Style="{StaticResource Segment}" Content="3" Checked="Level_Checked"/>
+                                <RadioButton x:Name="L4" GroupName="lvl" Style="{StaticResource Segment}" Content="4" Checked="Level_Checked"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+                <c:KeyboardPreview x:Name="Preview" Grid.Row="1" Margin="0,14,0,0"
+                                   ToolTip="Canlı önizleme: seçtiğin renk ve parlaklığın klavyede yaklaşık görünümü."/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.45*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Efektler + zamanlayıcı -->
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="UYKU ZAMANLAYICI" Style="{StaticResource Eyebrow}" Margin="0,0,0,12"/>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Grid>
+                            <CheckBox x:Name="TimerSwitch" Style="{StaticResource Switch}" Content="Uyku zamanlayıcı" Click="Timer_Click"
+                                      ToolTip="Klavyeye belirli süre dokunmazsan ışık kendiliğinden söner; bir tuşa basınca geri yanar. Pil tasarrufu sağlar."/>
+                            <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" HorizontalAlignment="Right"
+                                    ToolTip="Işığın sönmesi için klavyeye dokunulmadan geçmesi gereken süre.">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="T15" GroupName="tmr" Style="{StaticResource Segment}" Content="15 sn" Tag="15" Checked="TimerLen_Checked"/>
+                                    <RadioButton x:Name="T30" GroupName="tmr" Style="{StaticResource Segment}" Content="30 sn" Tag="30" Checked="TimerLen_Checked"/>
+                                    <RadioButton x:Name="T60" GroupName="tmr" Style="{StaticResource Segment}" Content="1 dk" Tag="60" Checked="TimerLen_Checked"/>
+                                    <RadioButton x:Name="T300" GroupName="tmr" Style="{StaticResource Segment}" Content="5 dk" Tag="300" Checked="TimerLen_Checked"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                    <Grid DockPanel.Dock="Top" Margin="0,20,0,8">
+                        <TextBlock Text="EFEKT" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                                    ToolTip="Efektin hızı. Sola çekersen yavaşlar, sağa çekersen hızlanır. Sabit, Sıcaklık, Odak ve İndirme feneri efektlerini etkilemez.">
+                            <TextBlock Text="HIZ" Style="{StaticResource Eyebrow}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                            <Slider x:Name="SpeedSlider" Style="{StaticResource Thin}" Width="130" Minimum="0.25" Maximum="3" Value="1"
+                                    ValueChanged="Speed_Changed" PreviewMouseUp="Speed_Commit"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock DockPanel.Dock="Bottom" FontSize="11" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Text="Efektleri bu program üretir; çalışması için program açık olmalı (tepside durması yeterli)."/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto"><UniformGrid x:Name="EffectGrid" Columns="4" Margin="-4">
+                        <RadioButton x:Name="FxStatic" GroupName="fx" Style="{StaticResource EffectTile}" Content="Sabit" Tag="Tek renk, sabit" Checked="Fx_Checked"
+                                     ToolTip="Seçtiğin renk sabit yanar. Program kapalıyken de kalır."/>
+                        <RadioButton x:Name="FxBreathe" GroupName="fx" Style="{StaticResource EffectTile}" Content="Nefes" Tag="Yavaşça söner, yanar" Checked="Fx_Checked"
+                                     ToolTip="Seçtiğin renk nefes alır gibi yavaşça kararıp parlar. Sakin, dikkat dağıtmaz."/>
+                        <RadioButton x:Name="FxRainbow" GroupName="fx" Style="{StaticResource EffectTile}" Content="Gökkuşağı" Tag="Tüm renkler sırayla" Checked="Fx_Checked"
+                                     ToolTip="Klavye bütün renkler arasında yumuşakça döner. Seçtiğin renk kullanılmaz."/>
+                        <RadioButton x:Name="FxWave" GroupName="fx" Style="{StaticResource EffectTile}" Content="Dalga" Tag="Kayan renk akışı" Checked="Fx_Checked"
+                                     ToolTip="Renkler hızlıca kayarak akar. Gökkuşağının daha hızlı ve canlı hâli."/>
+                        <RadioButton x:Name="FxHeart" GroupName="fx" Style="{StaticResource EffectTile}" Content="Kalp atışı" Tag="Çift vuruş" Checked="Fx_Checked"
+                                     ToolTip="Seçtiğin renk kalp atışı gibi iki kısa vuruşla parlar."/>
+                        <RadioButton x:Name="FxBlink" GroupName="fx" Style="{StaticResource EffectTile}" Content="Yanıp sön" Tag="Aç / kapa" Checked="Fx_Checked"
+                                     ToolTip="Seçtiğin renk düzenli aralıklarla yanıp söner. Uzun süre bakmak göz yorabilir."/>
+                        <RadioButton x:Name="FxTemp" GroupName="fx" Style="{StaticResource EffectTile}" Content="Sıcaklık" Tag="CPU ısısına göre renk" Checked="Fx_Checked"
+                                     ToolTip="Klavye rengi işlemci sıcaklığını gösterir: 50°C ve altı yeşil, 70°C sarı, 85°C ve üstü kırmızı. Laptopun ne kadar ısındığını klavyeye bakıp görürsün."/>
+                        <RadioButton x:Name="FxPolice" GroupName="fx" Style="{StaticResource EffectTile}" Content="Polis" Tag="Kırmızı / mavi" Checked="Fx_Checked"
+                                     ToolTip="Kırmızı ve mavi arasında çakar gibi hızlıca geçer."/>
+                        <RadioButton x:Name="FxFire" GroupName="fx" Style="{StaticResource EffectTile}" Content="Ateş" Tag="Turuncu titreme" Checked="Fx_Checked"
+                                     ToolTip="Kızıl-turuncu tonlarda alev gibi titrer. Seçtiğin renk kullanılmaz."/>
+                        <RadioButton x:Name="FxMusic" GroupName="fx" Style="{StaticResource EffectTile}" Content="Müzik" Tag="Ritim ve tona kilitlenir" Checked="Fx_Checked"
+                                     ToolTip="Hoparlörden çıkan müziği dinler: bas vuruşlarında sıcak bir nabız, orta ve tiz seslerde değişen renkler üretir. Mikrofon kullanmaz; sessizlikte ışık kararır."/>
+                        <RadioButton x:Name="FxKey" GroupName="fx" Style="{StaticResource EffectTile}" Content="Tuş vuruşu" Tag="Buz beyazı vuruş" Checked="Fx_Checked"
+                                     ToolTip="Her tuş vuruşunda seçili renge buz beyazı bir parıltı ekler; vuruş kısa ve net, ışık kuyruğu yumuşakça söner. Hangi tuşa bastığın kaydedilmez, yalnızca vuruş sayılır."/>
+                        <RadioButton x:Name="FxTyping" GroupName="fx" Style="{StaticResource EffectTile}" Content="Yazma hızı" Tag="Tempo renk ve ışık verir" Checked="Fx_Checked"
+                                     ToolTip="Yazma ritmine anında tepki verir: sakin tempoda seçili renge camgöbeği, hızlanınca amber ve kırmızı karışır. Tuşları bırakınca parıltı yumuşakça azalır. Hangi tuşa bastığın kaydedilmez."/>
+                        <RadioButton x:Name="FxScreen" GroupName="fx" Style="{StaticResource EffectTile}" Content="Ekran" Tag="Ekranın rengini alır" Checked="Fx_Checked"
+                                     ToolTip="Klavye, ana ekranındaki baskın renge bürünür; film, oyun ya da duvar kâğıdına göre akıcı değişir. Ekran görüntüsü yalnız bellekte işlenir, kaydedilmez. Yalnızca bu efekt seçiliyken çalışır."/>
+                        <RadioButton x:Name="FxBass" GroupName="fx" Style="{StaticResource EffectTile}" Content="Bas" Tag="Kick ritminde nabız" Checked="Fx_Checked"
+                                     ToolTip="Bas başlangıçlarını yakalar; her vuruşta seçili renkte sıcak, net bir nabız verir ve aradaki müzik seviyesini hafifçe gösterir. Hoparlör sesini dinler, mikrofon kullanmaz."/>
+                        <RadioButton x:Name="FxSpectrum" GroupName="fx" Style="{StaticResource EffectTile}" Content="Spektrum" Tag="Frekans + ritim" Checked="Fx_Checked"
+                                     ToolTip="Bas, orta ve tiz sesleri farklı renklerle karıştırır; bas vuruşunda kısa beyaz bir vurgu ekler. Hoparlör sesini dinler, mikrofon kullanmaz."/>
+                        <RadioButton x:Name="FxRain" GroupName="fx" Style="{StaticResource EffectTile}" Content="Yağmur" Tag="Düşen damlalar, mavi sönüm" Checked="Fx_Checked"
+                                     ToolTip="Klavyede düzensiz aralıklarla kısa beyaz parlamalar çakar ve uzun, maviye kayan bir sönümle kaybolur. Üst üste gelen damlaların ışığı birleşir. Seçtiğin renk kullanılmaz."/>
+                        <RadioButton x:Name="FxStars" GroupName="fx" Style="{StaticResource EffectTile}" Content="Çift yıldız" Tag="Amber ve mavi iç içe" Checked="Fx_Checked"
+                                     ToolTip="Sıcak (amber) ve soğuk (mavi) iki ışık, farklı hızlarda yanıp sönerek üst üste biner; bazen amber, bazen mavi görünür, ikisi kesişince beyaza döner. Seçtiğin renk kullanılmaz."/>
+                        <RadioButton x:Name="FxFocus" GroupName="fx" Style="{StaticResource EffectTile}" Content="Odak" Tag="25 dk çalış, 5 dk mola" Checked="Fx_Checked"
+                                     ToolTip="Pomodoro zamanlayıcısı: 25 dakika boyunca ışık yeşilden yavaşça ambere döner. Süre dolunca üç yumuşak turkuaz nabız atar ve 5 dakikalık mola başlar; sonra döngü yeniden başlar. Efekti seçtiğin an sayaç sıfırlanır. Hız ayarından etkilenmez."/>
+                        <RadioButton x:Name="FxBeacon" GroupName="fx" Style="{StaticResource EffectTile}" Content="İndirme feneri" Tag="Ağ hızına göre mavi darbe" Checked="Fx_Checked"
+                                     ToolTip="İnternetten indirme ya da yükleme sürerken klavye mavi darbeler verir; hız arttıkça darbeler sıklaşır. Aktarım bitince uzun bir yeşil sönüm gelir. Yalnızca bu efekt seçiliyken ağ sayaçlarına bakılır; hangi program ne indiriyor kaydedilmez."/>
+                        <RadioButton x:Name="FxTide" GroupName="fx" Style="{StaticResource EffectTile}" Content="Termal gelgit" Tag="Isınma hızını gösterir" Checked="Fx_Checked"
+                                     ToolTip="Sıcaklığın kendisini değil değişim hızını gösterir: işlemci hızla ısınırken amber ışık yükselir, soğurken mavi ışık çekilir, sıcaklık sabitken ışık soluk ve nötr kalır. Sıcaklık efektinden farklı olarak ani yük değişimlerini yakalar."/>
+                    </UniformGrid></ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Renk -->
+            <Border Grid.Column="1" Style="{StaticResource Card}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <TextBlock Text="RENK" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                        <Border x:Name="ZoneBar" Visibility="Collapsed" Background="{StaticResource Bg}" CornerRadius="9" Padding="3" HorizontalAlignment="Right"
+                                ToolTip="Rengi hangi bölgeye uygulayacağını seç. 'Tümü' bütün klavyeyi boyar ve Tek renk efektine geçer; bir bölge seçersen Bölgeli efekte geçer.">
+                            <StackPanel Orientation="Horizontal">
+                                <RadioButton x:Name="ZAll" GroupName="zone" Style="{StaticResource Segment}" Content="Tümü" IsChecked="True" Checked="Zone_Checked"/>
+                                <RadioButton x:Name="Z0" GroupName="zone" Style="{StaticResource Segment}" Content="Sol" Checked="Zone_Checked"/>
+                                <RadioButton x:Name="Z1" GroupName="zone" Style="{StaticResource Segment}" Content="Orta" Checked="Zone_Checked"/>
+                                <RadioButton x:Name="Z2" GroupName="zone" Style="{StaticResource Segment}" Content="Sağ" Checked="Zone_Checked"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    <WrapPanel x:Name="Swatches" ToolTip="Hazır renkler. Tıklayınca bütün klavyeye hemen uygulanır."/>
+                    <Grid Margin="0,10,0,0">
+                        <TextBlock Text="ÖZEL RENK" Style="{StaticResource Eyebrow}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Ellipse x:Name="CurrentDot" Width="14" Height="14" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="HexText" FontFamily="Bahnschrift" FontSize="13" Text="#3EE83A"/>
+                        </StackPanel>
+                    </Grid>
+                    <Slider x:Name="HueSlider" Style="{StaticResource HueSlider}" Minimum="0" Maximum="359" Margin="0,8,0,0"
+                            ValueChanged="Hue_Changed" PreviewMouseUp="Hue_Commit" KeyUp="Hue_Commit"
+                            ToolTip="Kaydırarak istediğin tonu seç. Bıraktığında klavyeye uygulanır; sürüklerken önizlemede görürsün."/>
+                    <TextBlock x:Name="ColorHint" Margin="0,14,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                    <TextBlock Text="RENK TEMALARI" Style="{StaticResource Eyebrow}" Margin="0,14,0,8"/>
+                    <WrapPanel x:Name="ThemeButtons"/>
+                    <TextBlock Text="KENDİ EFEKTLERİN" Style="{StaticResource Eyebrow}" Margin="0,10,0,8"/>
+                    <WrapPanel x:Name="CustomButtons"/>
+                </StackPanel></ScrollViewer>
+            </Border>
+        </Grid>
+
+        <Border x:Name="Unsupported" Grid.RowSpan="2" Background="{StaticResource Bg}" Visibility="Collapsed">
+            <TextBlock Text="Bu klavye tipi henüz desteklenmiyor." HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}"/>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,392 @@
+<Window x:Class="MonsterFan.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="clr-namespace:MonsterFan.Controls"
+        xmlns:p="clr-namespace:MonsterFan.Pages"
+        Title="Monster Control" Icon="Assets/app.ico" Width="1180" Height="740" MinWidth="1040" MinHeight="680"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
+        FontFamily="{StaticResource Body}" WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True" SnapsToDevicePixels="True" ResizeMode="CanResize"
+        ToolTipService.InitialShowDelay="350" ToolTipService.BetweenShowDelay="100" ToolTipService.ShowDuration="20000">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="56" ResizeBorderThickness="6" CornerRadius="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="228"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= Sol menü ================= -->
+        <Border Background="#000000" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <Grid Margin="16,0,16,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Margin="0,10,0,22" ToolTip="Monster Abra A5 V17.2 için fan, güç ve klavye ışığı kontrolü. Clevo Control Center'ın yerine geçer.">
+                    <Image Source="Assets/logo.jpg" Width="192" Height="144" Stretch="Uniform" HorizontalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock Text="CONTROL CENTER" FontFamily="Bahnschrift" FontWeight="SemiBold" FontSize="11" Foreground="{StaticResource Accent}"
+                               HorizontalAlignment="Center" Margin="0,-16,0,0"/>
+                </StackPanel>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,-10,0" Padding="0,0,10,0">
+                <StackPanel>
+                    <RadioButton x:Name="NavFan" GroupName="nav" Style="{StaticResource NavItem}" Content="Fan" IsChecked="True" Checked="Nav_Checked"
+                                 Tag="M12,11A1,1 0 0,0 11,12A1,1 0 0,0 12,13A1,1 0 0,0 13,12A1,1 0 0,0 12,11M12.5,2C17,2 17.11,5.57 14.75,6.75C13.76,7.24 13.32,8.29 13.13,9.22C13.61,9.42 14.03,9.73 14.35,10.13C18.05,8.13 22.03,8.92 22.03,12.5C22.03,17 18.46,17.1 17.28,14.73C16.78,13.74 15.72,13.3 14.79,13.11C14.59,13.59 14.28,14 13.88,14.34C15.87,18.03 15.08,22 11.5,22C7,22 6.91,18.42 9.27,17.24C10.25,16.75 10.69,15.71 10.89,14.79C10.4,14.59 9.97,14.27 9.65,13.87C5.96,15.85 2,15.07 2,11.5C2,7 5.56,6.89 6.74,9.26C7.24,10.25 8.29,10.68 9.22,10.87C9.41,10.39 9.73,9.97 10.14,9.65C8.15,5.96 8.94,2 12.5,2Z"
+                                 ToolTip="Canlı sıcaklık ve fan devri, fan modları ve sürükle-bırak özel fan eğrisi."/>
+                    <RadioButton x:Name="NavPower" GroupName="nav" Style="{StaticResource NavItem}" Content="Güç modu" Checked="Nav_Checked"
+                                 Tag="M11,15H6L13,1V9H18L11,23V15Z"
+                                 ToolTip="Laptopun performans profilini seç: Sessiz, Güç tasarrufu, Eğlence veya Performans. İşlemci/ekran kartı güç sınırlarını belirler."/>
+                    <RadioButton x:Name="NavKeyboard" GroupName="nav" Style="{StaticResource NavItem}" Content="Klavye ışığı" Checked="Nav_Checked"
+                                 Tag="M19,10H17V8H19M19,13H17V11H19M16,10H14V8H16M16,13H14V11H16M16,17H8V15H16M7,10H5V8H7M7,13H5V11H7M8,11H10V13H8M8,8H10V10H8M11,11H13V13H11M11,8H13V10H11M20,5H4C2.89,5 2,5.89 2,7V17A2,2 0 0,0 4,19H20A2,2 0 0,0 22,17V7C22,5.89 21.1,5 20,5Z"
+                                 ToolTip="Klavye arka ışığının rengi, parlaklığı ve uyku zamanlayıcısı."/>
+                    <RadioButton x:Name="NavAuto" GroupName="nav" Style="{StaticResource NavItem}" Content="Otomasyon" Checked="Nav_Checked"
+                                 Tag="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"
+                                 ToolTip="Oyun açılınca otomatik performans, şarj aleti çıkınca tasarruf, gece sessiz mod ve klavye bildirim ışıkları."/>
+                    <RadioButton x:Name="NavMonitor" GroupName="nav" Style="{StaticResource NavItem}" Content="İzleyici" Checked="Nav_Checked"
+                                 Tag="M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z"
+                                 ToolTip="Canlı sistem izleyici: işlemci, bellek, ekran kartı, disk ve ağ kullanımı küçük grafiklerle."/>
+                    <RadioButton x:Name="NavTools" GroupName="nav" Style="{StaticResource NavItem}" Content="Araçlar" Checked="Nav_Checked"
+                                 Tag="M22.7,19L13.6,9.9C14.5,7.6 14,4.9 12.1,3C10.1,1 7.1,0.6 4.7,1.7L9,6L6,9L1.6,4.7C0.4,7.1 0.9,10.1 2.9,12.1C4.8,14 7.5,14.5 9.8,13.6L18.9,22.7C19.3,23.1 19.9,23.1 20.3,22.7L22.6,20.4C23.1,20 23.1,19.3 22.7,19Z"
+                                 ToolTip="Oyun modu, bellek temizleyici ve Windows açılış uygulamalarını yönetme."/>
+                    <RadioButton x:Name="NavMacro" GroupName="nav" Style="{StaticResource NavItem}" Content="Makrolar" Checked="Nav_Checked"
+                                 Tag="M10,16.5V7.5L16,12M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"
+                                 ToolTip="Kendi kısayollarını tanımla: tek tuşla program aç, fan ya da güç modunu değiştir, oyun modunu veya klavye ışığını aç/kapa."/>
+                    <RadioButton x:Name="NavTest" GroupName="nav" Style="{StaticResource NavItem}" Content="Stres testi" Checked="Nav_Checked"
+                                 Tag="M13,2.05V5.08C16.39,5.57 19,8.47 19,12C19,12.9 18.82,13.75 18.5,14.54L21.12,16.07C21.68,14.83 22,13.45 22,12C22,6.82 18.05,2.55 13,2.05M12,19A7,7 0 0,1 5,12C5,8.47 7.61,5.57 11,5.08V2.05C5.94,2.55 2,6.81 2,12A10,10 0 0,0 12,22C15.3,22 18.23,20.39 20.05,17.91L17.45,16.38C16.17,18 14.21,19 12,19Z"
+                                 ToolTip="İşlemciyi birkaç dakika tam yükte çalıştırıp sıcaklığı ve performansı ölç; farklı fan ve güç ayarlarını yan yana karşılaştır."/>
+                    <RadioButton x:Name="NavSystem" GroupName="nav" Style="{StaticResource NavItem}" Content="Sistem" Checked="Nav_Checked"
+                                 Tag="M3,22V8H7V22H3M10,22V2H14V22H10M17,22V14H21V22H17Z"
+                                 ToolTip="Pil sağlığı, son 24 saatin sıcaklık grafiği, fan temizleme, ses, Windows tuşu kilidi ve dokunmatik yüzey."/>
+                    <RadioButton x:Name="NavScreens" GroupName="nav" Style="{StaticResource NavItem}" Content="Ekranlar" Checked="Nav_Checked"
+                                 Tag="M4,4H20A2,2 0 0,1 22,6V15A2,2 0 0,1 20,17H14L15,20H17V22H7V20H9L10,17H4A2,2 0 0,1 2,15V6A2,2 0 0,1 4,4M4,6V15H20V6H4Z"
+                                 ToolTip="Bağlı her monitör için yenileme hızı ve parlaklık, ayrıca ekran rengi (gece ışığı gibi). Harici monitörlerin parlaklığı DDC/CI ile ayarlanır."/>
+                    <RadioButton x:Name="NavSettings" GroupName="nav" Style="{StaticResource NavItem}" Content="Ayarlar" Checked="Nav_Checked"
+                                 Tag="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z"
+                                 ToolTip="Windows ile başlatma, ısı koruması, tepsi simgesi ve kısayol tuşu."/>
+                </StackPanel>
+                </ScrollViewer>
+
+                <!-- Menü altı: canlı özet -->
+                <Border Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="12" Padding="14,12"
+                        ToolTip="Anlık özet: aktif fan modu, güç modu, işlemci ve ekran kartı sıcaklığı. Her saniye güncellenir.">
+                    <StackPanel>
+                        <TextBlock x:Name="SideGame" Text="OYUN MODU AÇIK" Visibility="Collapsed" FontFamily="Bahnschrift" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="{StaticResource Accent}" Margin="0,0,0,6" ToolTip="Oyun modu açık: güç Performans, fan Maksimum, Windows tuşu kilitli. Kapatmak için Ctrl+Shift+G."/>
+                        <TextBlock Text="FAN" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock x:Name="SideMode" Text="—" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,1,0,6"/>
+                        <TextBlock Text="GÜÇ" Style="{StaticResource Eyebrow}"/>
+                        <TextBlock x:Name="SidePower" Text="—" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Margin="0,1,0,8"/>
+                        <Grid>
+                            <TextBlock Text="CPU" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock x:Name="SideCpu" Text="--°" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="13"/>
+                        </Grid>
+                        <Grid Margin="0,3,0,0">
+                            <TextBlock Text="GPU" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock x:Name="SideGpu" Text="--°" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="13"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ================= İçerik ================= -->
+        <Grid Grid.Column="1" Margin="26,0,22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Başlık -->
+            <Grid>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="PageTitle" Text="Fan kontrolü" FontFamily="Bahnschrift" FontSize="22" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="PageSub" Text="Sıcaklıklar, fan modları ve özel eğri" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,1,0,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,-8,0">
+                    <Border Background="{StaticResource PanelHi}" CornerRadius="6" Padding="9,3" Margin="0,0,10,0" VerticalAlignment="Center"
+                            ToolTip="Bu bilgisayarın modeli. Komutlar bu modelin Clevo yazılımından çıkarıldı.">
+                        <TextBlock x:Name="ModelText" Text="" FontFamily="Bahnschrift" FontSize="11" Foreground="{StaticResource Muted}"/>
+                    </Border>
+                    <Button Style="{StaticResource ChromeButton}" Click="Minimize_Click" ToolTip="Pencereyi görev çubuğuna küçült.">
+                        <Path Data="M0,0 L10,0" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4"/>
+                    </Button>
+                    <Button Style="{StaticResource ChromeButton}" Click="Close_Click" ToolTip="Pencereyi gizler, program sağ alttaki tepside çalışmaya devam eder. Tamamen kapatmak için tepsi simgesine sağ tıkla → Çıkış.">
+                        <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.4"/>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- ========== FAN SAYFASI ========== -->
+            <Grid x:Name="FanPage" Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <UniformGrid Columns="4" Margin="-6,0,-6,0">
+                    <Border Style="{StaticResource Card}" Margin="6" ToolTip="İşlemcinin anlık sıcaklığı. Alttaki grafik son 90 saniyeyi gösterir. 80°C üstü sarı, 90°C üstü kırmızı olur.">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+                            <TextBlock Text="İŞLEMCİ" Style="{StaticResource Eyebrow}"/>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,2,0,4">
+                                <TextBlock x:Name="CpuTempText" Text="--" Style="{StaticResource BigNumber}"/>
+                                <TextBlock Text="°C" FontFamily="Bahnschrift" FontSize="16" Foreground="{StaticResource Muted}" Margin="4,0,0,8" VerticalAlignment="Bottom"/>
+                            </StackPanel>
+                            <c:Sparkline x:Name="CpuSpark" Grid.Row="2" Stroke="{StaticResource Accent}"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="6" ToolTip="Ekran kartının (RTX 3050 Ti) anlık sıcaklığı. Ekran kartı uykudayken düşük değer görünür.">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+                            <TextBlock Text="EKRAN KARTI" Style="{StaticResource Eyebrow}"/>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,2,0,4">
+                                <TextBlock x:Name="GpuTempText" Text="--" Style="{StaticResource BigNumber}"/>
+                                <TextBlock Text="°C" FontFamily="Bahnschrift" FontSize="16" Foreground="{StaticResource Muted}" Margin="4,0,0,8" VerticalAlignment="Bottom"/>
+                            </StackPanel>
+                            <c:Sparkline x:Name="GpuSpark" Grid.Row="2" Stroke="{StaticResource Gpu}"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="6" ToolTip="İşlemci fanının dakikadaki devir sayısı (RPM). Çubuk, BIOS'un fana verdiği hız yüzdesi.">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+                            <TextBlock Text="CPU FANI" Style="{StaticResource Eyebrow}"/>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,2,0,4">
+                                <TextBlock x:Name="CpuRpmText" Text="--" Style="{StaticResource BigNumber}"/>
+                                <TextBlock Text="RPM" FontFamily="Bahnschrift" FontSize="14" Foreground="{StaticResource Muted}" Margin="6,0,0,9" VerticalAlignment="Bottom"/>
+                            </StackPanel>
+                            <Grid Grid.Row="2" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="46"/></Grid.ColumnDefinitions>
+                                <Border Height="6" CornerRadius="3" Background="#1E2327"/>
+                                <Border Height="6" CornerRadius="3" Background="{StaticResource Accent}" RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform><ScaleTransform x:Name="CpuDutyScale" ScaleX="0"/></Border.RenderTransform>
+                                </Border>
+                                <TextBlock x:Name="CpuDutyText" Grid.Column="1" Text="%0" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="14"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource Card}" Margin="6" ToolTip="Ekran kartı fanının dakikadaki devir sayısı (RPM). Çubuk, BIOS'un fana verdiği hız yüzdesi.">
+                        <Grid>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="38"/></Grid.RowDefinitions>
+                            <TextBlock Text="GPU FANI" Style="{StaticResource Eyebrow}"/>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,2,0,4">
+                                <TextBlock x:Name="GpuRpmText" Text="--" Style="{StaticResource BigNumber}"/>
+                                <TextBlock Text="RPM" FontFamily="Bahnschrift" FontSize="14" Foreground="{StaticResource Muted}" Margin="6,0,0,9" VerticalAlignment="Bottom"/>
+                            </StackPanel>
+                            <Grid Grid.Row="2" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="46"/></Grid.ColumnDefinitions>
+                                <Border Height="6" CornerRadius="3" Background="#1E2327"/>
+                                <Border Height="6" CornerRadius="3" Background="{StaticResource Gpu}" RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform><ScaleTransform x:Name="GpuDutyScale" ScaleX="0"/></Border.RenderTransform>
+                                </Border>
+                                <TextBlock x:Name="GpuDutyText" Grid.Column="1" Text="%0" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="14"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </UniformGrid>
+
+                <Grid Grid.Row="1" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="280"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border x:Name="ModePanel" Style="{StaticResource Card}" Margin="0,0,12,0">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Top" Text="FAN MODU" Style="{StaticResource Eyebrow}" Margin="0,0,0,12"/>
+                            <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"
+                                        ToolTip="Otomatik modda BIOS'un istediği fan hızına sabit yüzde ekler. Örnek: +%10 seçiliyken BIOS %40 derse fan %50 döner. Daha serin, biraz daha gürültülü.">
+                                <Grid>
+                                    <TextBlock Text="HIZ TAKVİYESİ" Style="{StaticResource Eyebrow}"/>
+                                    <TextBlock x:Name="OffsetText" Text="+%0" HorizontalAlignment="Right" FontFamily="Bahnschrift" FontSize="13"/>
+                                </Grid>
+                                <Slider x:Name="OffsetSlider" Style="{StaticResource Thin}" Minimum="0" Maximum="40" SmallChange="1" LargeChange="5"
+                                        IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,6,0,0"
+                                        ValueChanged="OffsetSlider_ValueChanged" PreviewMouseUp="OffsetSlider_Commit" KeyUp="OffsetSlider_Commit"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <RadioButton x:Name="ModeSilent" GroupName="mode" Style="{StaticResource ModeTile}" Content="Sessiz" Tag="Gece, film, ofis işi" Checked="Mode_Checked"
+                                             ToolTip="Fanlar olabildiğince yavaş döner. İnternet, film, ofis gibi hafif işler için. İşlemci çok ısınırsa BIOS yine hızlandırır."/>
+                                <RadioButton x:Name="ModeAuto" GroupName="mode" Style="{StaticResource ModeTile}" Content="Otomatik" Tag="BIOS'un fabrika eğrisi" Checked="Mode_Checked"
+                                             ToolTip="Fabrika ayarı. Fan hızını BIOS sıcaklığa göre kendisi ayarlar. Çoğu durumda en dengeli seçim."/>
+                                <RadioButton x:Name="ModeCustom" GroupName="mode" Style="{StaticResource ModeTile}" Content="Özel eğri" Tag="Sağdaki grafiğe göre" Checked="Mode_Checked"
+                                             ToolTip="Sağdaki grafikte çizdiğin eğri kullanılır: hangi sıcaklıkta fanın yüzde kaç döneceğini sen belirlersin."/>
+                                <RadioButton x:Name="ModeMax" GroupName="mode" Style="{StaticResource ModeTile}" Content="Maksimum" Tag="Oyun, render, tam güç" Checked="Mode_Checked"
+                                             ToolTip="Fanlar sürekli tam hızda döner. Uzun oyun ve render işlerinde en düşük sıcaklığı verir. En gürültülü mod."/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+
+                    <Border x:Name="CurvePanel" Grid.Column="1" Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="ÖZEL FAN EĞRİSİ" Style="{StaticResource Eyebrow}" VerticalAlignment="Center"/>
+                                    <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" Margin="14,0,0,0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="TabCpu" GroupName="fan" Style="{StaticResource Segment}" Content="CPU" IsChecked="True" Checked="Tab_Checked"
+                                                         ToolTip="İşlemci fanının eğrisini düzenle."/>
+                                            <RadioButton x:Name="TabGpu" GroupName="fan" Style="{StaticResource Segment}" Content="GPU" Checked="Tab_Checked"
+                                                         ToolTip="Ekran kartı fanının eğrisini düzenle."/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource GhostButton}" Content="Sessiz" Padding="12,6" Margin="0,0,6,0" Click="Preset_Click" Tag="quiet"
+                                            ToolTip="Hazır sessiz eğri: 65°C'ye kadar fan %35, 85°C'de %70. Seçili fana (CPU/GPU) uygulanır. Kalıcı olması için Uygula'ya bas."/>
+                                    <Button Style="{StaticResource GhostButton}" Content="Dengeli" Padding="12,6" Margin="0,0,6,0" Click="Preset_Click" Tag="balanced"
+                                            ToolTip="Hazır dengeli eğri: 60°C'de %45, 80°C'de %80. Gürültü ile sıcaklık arasında orta yol. Kalıcı olması için Uygula'ya bas."/>
+                                    <Button Style="{StaticResource GhostButton}" Content="Agresif" Padding="12,6" Margin="0,0,14,0" Click="Preset_Click" Tag="aggressive"
+                                            ToolTip="Hazır agresif eğri: fan erken ve hızlı döner (55°C'de %55, 72°C'de %90). Oyunda en serin, en gürültülü. Kalıcı olması için Uygula'ya bas."/>
+                                    <Button x:Name="ApplyButton" Style="{StaticResource PrimaryButton}" Content="Uygula" Click="Apply_Click"
+                                            ToolTip="CPU ve GPU eğrilerini BIOS'a yazar ve Özel eğri moduna geçer. &quot;Eğriyi güç moduna göre değiştir&quot; açıksa eğri yalnız o güç moduna kaydedilir. Yanındaki • işareti kaydedilmemiş değişiklik olduğunu gösterir."/>
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,0">
+                                <CheckBox x:Name="OptCurvePower" Style="{StaticResource Switch}" Content="Eğriyi güç moduna göre değiştir" Click="CurvePower_Click"
+                                          ToolTip="Açıkken Sessiz, Güç tasarrufu, Eğlence ve Performans modlarının her biri kendi fan eğrisini saklar. Güç modu değişince (Fn tuşu, tepsi, otomasyon dahil) fan modu Özel eğri ise yeni modun eğrisi otomatik uygulanır. Kapalıyken tek bir eğri kullanılır."/>
+                                <TextBlock x:Name="CurveModeLabel" Margin="14,0,0,0" VerticalAlignment="Center" FontFamily="Bahnschrift" FontSize="12"
+                                           Foreground="{StaticResource Accent}" Visibility="Collapsed"
+                                           ToolTip="Grafikte düzenlediğin ve Uygula'ya basınca kaydedilen eğrinin hangi güç moduna ait olduğunu gösterir."/>
+                            </StackPanel>
+                            <c:CurveEditor x:Name="Editor" Grid.Row="2" Margin="0,12,0,4" CurveChanged="Editor_CurveChanged"/>
+                            <TextBlock x:Name="CurveHint" Grid.Row="3" FontSize="11.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"
+                                       Text="Yeşil noktaları sürükle. İlk nokta BIOS'a kilitli, 100°C'de fan her zaman %100."
+                                       ToolTip="Grafikte yatay eksen sıcaklık, dikey eksen fan hızı. Yeşil noktaları sürükleyerek eğriyi değiştir. Gri noktalar BIOS'a kilitli. Beyaz kesikli çizgi ve nokta şu anki sıcaklık ile fan hızı."/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ========== GÜÇ SAYFASI ========== -->
+            <Grid x:Name="PowerPage" Grid.Row="1" Visibility="Collapsed">
+                <p:PowerView x:Name="PowerView"/>
+            </Grid>
+
+            <!-- ========== KLAVYE SAYFASI ========== -->
+            <Grid x:Name="KeyboardPage" Grid.Row="1" Visibility="Collapsed">
+                <p:KeyboardView x:Name="KeyboardView"/>
+            </Grid>
+
+            <!-- ========== AYARLAR ========== -->
+            <StackPanel x:Name="SettingsPage" Grid.Row="1" Visibility="Collapsed" MaxWidth="720" HorizontalAlignment="Left">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="GENEL" Style="{StaticResource Eyebrow}" Margin="0,0,0,14"/>
+                        <CheckBox x:Name="OptAutostart" Style="{StaticResource Switch}" Content="Windows ile başlat" Click="Option_Click" Margin="0,0,0,14"
+                                  ToolTip="Bilgisayar açılınca program tepside sessizce başlar. Fan ayarların ve kısayol hemen hazır olur."/>
+                        <CheckBox x:Name="OptGuard" Style="{StaticResource Switch}" Content="Isı koruması" Click="Option_Click" Margin="0,0,0,14"
+                                  ToolTip="Sessiz veya Özel moddayken CPU ya da GPU 5 saniye boyunca 95°C'yi geçerse fanlar geçici olarak Maksimum'a alınır. Sıcaklık 75°C'nin altına inince eski moduna döner."/>
+                        <CheckBox x:Name="OptTrayTemp" Style="{StaticResource Switch}" Content="Tepside sıcaklığı göster" Click="Option_Click" Margin="0,0,0,14"
+                                  ToolTip="Saatin yanındaki simgede işlemci sıcaklığı rakam olarak yazar. Simge 80°C'de sarıya, 90°C'de kırmızıya döner."/>
+                        <CheckBox x:Name="OptHotkey" Style="{StaticResource Switch}" Content="Ctrl+Shift+F ile fan modunu değiştir" Click="Option_Click"
+                                  ToolTip="Hangi programda olursan ol Ctrl+Shift+F, fan modunu sırayla değiştirir: Sessiz → Otomatik → Özel → Maksimum. Ekranda kısa bir bildirim çıkar."/>
+                        <Grid Margin="0,14,0,0">
+                            <CheckBox x:Name="OptOverlay" Style="{StaticResource Switch}" Content="Oyun içi gösterge (Ctrl+Shift+O)" Click="Option_Click"
+                                      ToolTip="Ekranın köşesinde CPU/GPU sıcaklığını, fan hızını ve modları gösteren küçük bir kutu. Oyunun üstünde durur, tıklamaları engellemez. Ctrl+Shift+O ile her yerden açıp kapatabilirsin. Kenarlıksız ve pencereli tam ekran oyunlarda görünür. Özel (exclusive) tam ekran oyunlarda Windows hiçbir pencereyi üstte göstermez; orada da görmek için ücretsiz RivaTuner Statistics Server (RTSS) kurulu ve açık olmalı, program değerleri RTSS üzerinden oyunun içine yazar."/>
+                            <Border Background="{StaticResource Bg}" CornerRadius="9" Padding="3" HorizontalAlignment="Right"
+                                    ToolTip="Göstergenin duracağı köşe.">
+                                <StackPanel Orientation="Horizontal">
+                                    <RadioButton x:Name="Oc0" GroupName="oc" Style="{StaticResource Segment}" Content="↖" Tag="0" Checked="OverlayCorner_Checked"/>
+                                    <RadioButton x:Name="Oc1" GroupName="oc" Style="{StaticResource Segment}" Content="↗" Tag="1" Checked="OverlayCorner_Checked"/>
+                                    <RadioButton x:Name="Oc2" GroupName="oc" Style="{StaticResource Segment}" Content="↙" Tag="2" Checked="OverlayCorner_Checked"/>
+                                    <RadioButton x:Name="Oc3" GroupName="oc" Style="{StaticResource Segment}" Content="↘" Tag="3" Checked="OverlayCorner_Checked"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="SİSTEM" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="SysInfo" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <Grid>
+                        <StackPanel HorizontalAlignment="Left">
+                            <TextBlock Text="TANITIM TURU" Style="{StaticResource Eyebrow}"/>
+                            <TextBlock Text="Programın bölümlerini kısaca gösteren ilk açılış turu." FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
+                        </StackPanel>
+                        <Button Style="{StaticResource GhostButton}" Content="Turu tekrar göster" HorizontalAlignment="Right" VerticalAlignment="Center" Click="ReplayTour_Click"
+                                ToolTip="İlk açılışta gösterilen tanıtım turunu baştan başlatır."/>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="HAKKINDA" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                        <TextBlock FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="20"
+                                   Text="Monster Control, Monster ve Clevo laptoplar için gönüllü olarak geliştirilmiş bağımsız bir programdır. Monster Notebook veya Clevo'nun resmî ürünü değildir; bu firmalarla bağlantısı yoktur. Program donanıma doğrudan komut gönderir, kullanım sorumluluğu kullanıcıya aittir. Sorun yaşarsan Clevo Control Center ile fabrika ayarlarına dönebilirsin."/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- ========== OTOMASYON / SİSTEM ========== -->
+            <p:AutomationView x:Name="AutomationView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:SystemView x:Name="SystemView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:ScreensView x:Name="ScreensView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:TestView x:Name="TestView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:MonitorView x:Name="MonitorView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:ToolsView x:Name="ToolsView" Grid.Row="1" Visibility="Collapsed"/>
+            <p:MacroView x:Name="MacroView" Grid.Row="1" Visibility="Collapsed"/>
+
+            <!-- Test edilmemiş model uyarısı: kabul edilene kadar donanıma yazan sayfaları örter -->
+            <!-- Clevo sürücüsü yok: donanım sayfalarının üstünde yardım kartı -->
+            <Border x:Name="DriverBanner" Grid.Row="1" Background="#E6070809" Visibility="Collapsed">
+                <Border Style="{StaticResource Card}" MaxWidth="600" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="#5A4A1A">
+                    <StackPanel>
+                        <TextBlock Text="CLEVO SÜRÜCÜSÜ BULUNAMADI" Style="{StaticResource Eyebrow}" Foreground="#FFB020"/>
+                        <TextBlock FontSize="13" TextWrapping="Wrap" LineHeight="20" Margin="0,8,0,8"
+                                   Text="Fan, güç modu ve klavye ışığı ayarları için laptopun kendi Clevo/Monster sürücüleri (Control Center) gerekir. Bu bilgisayarda bulunamadı; genelde Windows sıfırdan kurulunca olur. Program bu dosyaları kendisi kurmaz: resmî kaynaktan, kendi modeline uygun olanı kurman gerekir."/>
+                        <TextBlock FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="18" Margin="0,0,0,14"
+                                   Text="Kurduktan sonra programı yeniden başlat. Bu arada İzleyici, Araçlar, Makrolar, Ekranlar ve Stres testi sayfaları sürücü olmadan da çalışır."/>
+                        <WrapPanel>
+                            <Button Style="{StaticResource PrimaryButton}" Content="Monster sürücü sayfası" Margin="0,0,8,8" Click="DriverMonster_Click"
+                                    ToolTip="Monster'ın resmî sürücü indirme sayfasını tarayıcıda açar. Modelini seçip Control Center ve ACPI/Hotkey sürücülerini indir."/>
+                            <Button Style="{StaticResource GhostButton}" Content="Windows Update sürücüleri" Margin="0,0,8,8" Click="DriverWu_Click"
+                                    ToolTip="Windows Update'teki isteğe bağlı sürücüler sayfasını açar. Monster/Clevo sürücüleri çoğu zaman buradan da gelir."/>
+                            <Button Style="{StaticResource GhostButton}" Content="Microsoft Store'da ara" Margin="0,0,8,8" Click="DriverStore_Click"
+                                    ToolTip="Microsoft Store'da Clevo Control Center uygulamasını arar."/>
+                            <Button Style="{StaticResource GhostButton}" Content="İzleyici'ye geç" Margin="0,0,8,8" Click="DriverSkip_Click"
+                                    ToolTip="Sürücü gerektirmeyen İzleyici sayfasına geçer."/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </Border>
+
+            <Border x:Name="UntestedBanner" Grid.Row="1" Background="#E6070809" Visibility="Collapsed">
+                <Border Style="{StaticResource Card}" MaxWidth="560" VerticalAlignment="Center" HorizontalAlignment="Center" BorderBrush="#5A4A1A">
+                    <StackPanel>
+                        <TextBlock Text="BU MODEL HENÜZ TEST EDİLMEDİ" Style="{StaticResource Eyebrow}" Foreground="#FFB020"/>
+                        <TextBlock x:Name="UntestedText" FontSize="13" TextWrapping="Wrap" LineHeight="20" Margin="0,8,0,14"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Style="{StaticResource PrimaryButton}" Content="Anladım, kullan" Click="AcceptUntested_Click"
+                                    ToolTip="Uyarıyı kabul eder ve fan, güç, klavye ayarlarını açar. Bir daha sorulmaz."/>
+                            <Button Style="{StaticResource GhostButton}" Content="Sadece izle" Margin="8,0,0,0" Click="WatchOnly_Click"
+                                    ToolTip="Hiçbir ayarı değiştirmeden sadece sıcaklık ve fan hızını göster."/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Border>
+
+            <!-- Durum satırı -->
+            <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,12,0,0" FontSize="11.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis"
+                       ToolTip="Son yapılan işlem ve bağlantı durumu."/>
+        </Grid>
+
+        <!-- İlk kullanım turu: tüm pencerenin üstünde -->
+        <c:TourOverlay x:Name="Tour" Grid.ColumnSpan="2"/>
+    </Grid>
+</Window>

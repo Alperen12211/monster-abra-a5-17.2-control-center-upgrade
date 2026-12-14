@@ -1,0 +1,42 @@
+<UserControl x:Class="MonsterFan.Pages.MacroView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             PreviewKeyDown="OnPreviewKeyDown" Focusable="True">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="YENİ MAKRO" Style="{StaticResource Eyebrow}" Margin="0,0,0,12"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="KeyButton" Style="{StaticResource GhostButton}" Content="Kısayol seç…" Padding="14,9" HorizontalContentAlignment="Center" Click="Key_Click"
+                            ToolTip="Tıkla, sonra kullanmak istediğin tuş birleşimine bas (örneğin Ctrl+Alt+F5). En az bir Ctrl, Alt ya da Shift olmalı. Esc iptal eder."/>
+                    <Button x:Name="ActionButton" Grid.Column="1" Style="{StaticResource GhostButton}" Content="Eylem seç ▾" Padding="14,9" Margin="8,0,0,0" Click="Action_Click"
+                            ToolTip="Kısayola basınca yapılacak iş: program ya da dosya aç, fan modunu veya güç modunu değiştir, oyun modunu aç/kapa, klavye ışığını aç/kapa."/>
+                    <Button x:Name="AddButton" Grid.Column="2" Style="{StaticResource PrimaryButton}" Content="Ekle" Padding="22,9" Margin="8,0,0,0" Click="Add_Click"
+                            ToolTip="Seçtiğin kısayolu ve eylemi makro listesine ekler. Kısayol başka bir yerde kullanılıyorsa eklenmez ve nedeni yazılır."/>
+                </Grid>
+                <TextBlock x:Name="Message" Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                           Text="Makrolar program açıkken (tepside de) çalışır. Metin yazdırma ya da tuş gönderme yoktur."
+                           ToolTip="Kısayol ve eylem durumu ya da hata nedeni burada görünür."/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1" Style="{StaticResource Card}" Margin="0,12,0,0">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="MAKROLAR" Style="{StaticResource Eyebrow}" Margin="0,0,0,10"/>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel x:Name="MacroList"/>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>
